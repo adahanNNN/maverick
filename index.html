@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAVERICK WILDER | Route 66 Iron &amp; Dust Legacy</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Western Display, Literary Serif & Vintage Typewriter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espressoDeep: '#0d0805',
+                        leatherDark: '#160e09',
+                        leatherWarm: '#21150e',
+                        saddleLeather: '#2e1d13',
+                        saddleMid: '#472d1d',
+                        desertGold: '#8f6b3e',
+                        sunOchre: '#a88454',
+                        burntAmber: '#8c3b1e',
+                        antiqueBrass: '#6e502c',
+                        canyonSand: '#dfd2bc',
+                        dustySand: '#c4b49a',
+                        parchmentAged: '#b39d7d',
+                    },
+                    fontFamily: {
+                        western: ['"Rye"', 'serif'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                        typewriter: ['"Special Elite"', '"Courier Prime"', 'monospace'],
+                        courier: ['"Courier Prime"', 'monospace'],
+                        serifBody: ['"Lora"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Dark Aged Bronze Scrollbar */
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0805;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #472d1d, #8f6b3e);
+            border-radius: 4px;
+            border: 1px solid #160e09;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a88454;
+        }
+
+        /* Heavy Dark Iron & Distressed Saddle Leather Backdrop */
+        body {
+            background-color: #0d0805;
+            color: #dfd2bc;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(143, 107, 62, 0.14) 0%, rgba(140, 59, 30, 0.09) 38%, rgba(13, 8, 5, 0.99) 82%),
+                repeating-linear-gradient(45deg, rgba(223, 210, 188, 0.012) 0px, rgba(223, 210, 188, 0.012) 2px, transparent 2px, transparent 7px);
+        }
+
+        /* Weathered Cast Bronze & Iron Nameplate */
+        .text-desert-gold {
+            background: linear-gradient(180deg, #e6dcc8 0%, #b59568 42%, #87653b 76%, #594022 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 5px 0px #0d0805) drop-shadow(0px 0px 22px rgba(135, 101, 59, 0.3));
+        }
+
+        /* Subtle Heat Shimmer */
+        @keyframes heatShimmer {
+            0%, 100% { transform: translateY(0px) skewX(0deg); }
+            50% { transform: translateY(-1.5px) skewX(0.2deg); }
+        }
+        .heat-haze {
+            animation: heatShimmer 5.2s ease-in-out infinite;
+        }
+
+        /* Slow Rotating Aged Brass Compass */
+        @keyframes slowCompassSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .compass-spin {
+            animation: slowCompassSpin 60s linear infinite;
+        }
+
+        /* Route 66 Shield Hover */
+        .route-shield {
+            filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.85));
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .route-shield:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        /* Animated Dark Asphalt Highway Dashed Line */
+        .highway-line {
+            background-image: linear-gradient(to bottom, #8f6b3e 55%, transparent 55%);
+            background-size: 4px 44px;
+            animation: roadScroll 1.75s linear infinite;
+        }
+        @keyframes roadScroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 44px; }
+        }
+
+        /* Guitar String Vibration */
+        @keyframes stringVibrate {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(-2px); }
+            50% { transform: translateY(2px); }
+            75% { transform: translateY(-1px); }
+        }
+        .vibrating-string {
+            animation: stringVibrate 0.08s linear infinite;
+        }
+
+        /* Scroll Reveal */
+        .reveal-node {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-node.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Heavy Distressed Saddle Leather & Tarnished Rivet Cards */
+        .leather-card {
+            position: relative;
+            background: linear-gradient(155deg, #1f140d 0%, #160e09 62%, #0d0805 100%);
+            border: 1.5px solid #472d1d;
+            box-shadow: 0 18px 45px rgba(5, 3, 2, 0.92), inset 0 1px 0 rgba(168, 132, 84, 0.1);
+            transition: all 0.35s ease;
+        }
+        .leather-card:hover {
+            border-color: #8f6b3e;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95), inset 0 0 24px rgba(143, 107, 62, 0.06);
+        }
+
+        /* Tarnished Bronze Rivets */
+        .brass-rivet {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #cbb799, #7d5c34 55%, #382512 100%);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+            position: absolute;
+            z-index: 5;
+        }
+
+        /* Route 66 Milestone Banner Header */
+        .milestone-header-box {
+            background: linear-gradient(180deg, #291910 0%, #140c08 100%);
+            border: 2px solid #8f6b3e;
+            box-shadow: 0 16px 40px rgba(5, 3, 2, 0.95), inset 0 0 22px rgba(143, 107, 62, 0.1);
+            position: relative;
+        }
+        .milestone-parchment-strip {
+            background: linear-gradient(135deg, #cfc0a5 0%, #b8a484 100%);
+            color: #140c08;
+            border-top: 2px solid #5c3c20;
+        }
+
+        /* Weathered Aged Parchment Document Pages */
+        .parchment-sheet {
+            background: linear-gradient(135deg, #d8cab2 0%, #c7b495 55%, #b39d7d 100%);
+            color: #160e09;
+            box-shadow:
+                inset 0 0 45px rgba(74, 46, 20, 0.38),
+                0 14px 32px rgba(6, 4, 2, 0.85);
+            position: relative;
+        }
+        .parchment-sheet::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(84, 53, 26, 0.14) 28px);
+            pointer-events: none;
+        }
+
+        /* Gritty Western Photo Frame */
+        .western-photo-frame {
+            position: relative;
+            background: linear-gradient(145deg, #1a100a, #0d0805);
+            border: 2px solid #6e502c;
+            box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.95), 0 10px 26px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+        }
+        .western-photo-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 0 34px rgba(13, 8, 5, 0.72);
+            pointer-events: none;
+        }
+        .western-photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(0.18) contrast(1.08) brightness(0.92);
+            transition: transform 0.55s ease, filter 0.4s ease;
+        }
+        .western-photo-frame:hover .western-photo-img {
+            transform: scale(1.04);
+            filter: sepia(0.06) contrast(1.05) brightness(0.98);
+        }
+
+        /* Dark Worn Tweed & Iron Tube Amplifier */
+        .tweed-amp-body {
+            background: linear-gradient(145deg, #6e5230 0%, #523b20 50%, #382714 100%);
+            border: 4px solid #24160d;
+            box-shadow: 0 28px 70px rgba(5, 3, 2, 0.96), inset 0 0 28px rgba(13, 8, 5, 0.65);
+        }
+        .tweed-grill-cloth {
+            background-color: #1c120b;
+            background-image:
+                repeating-linear-gradient(45deg, rgba(143, 107, 62, 0.1) 0px, rgba(143, 107, 62, 0.1) 2px, transparent 2px, transparent 6px),
+                repeating-linear-gradient(-45deg, rgba(140, 59, 30, 0.12) 0px, rgba(140, 59, 30, 0.12) 2px, transparent 2px, transparent 6px);
+        }
+
+        /* Engine Active Pulse (Deep Ember) */
+        @keyframes amberEnginePulse {
+            0%, 100% { box-shadow: 0 0 12px rgba(140, 59, 30, 0.55); }
+            50% { box-shadow: 0 0 24px rgba(168, 132, 84, 0.75); }
+        }
+        .engine-live {
+            animation: amberEnginePulse 1.2s infinite;
+            background-color: #8c3b1e !important;
+            border-color: #dfd2bc !important;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-desertGold selection:text-espressoDeep">
+
+    <!-- Dark Ember & Dust Motes Canvas -->
+    <canvas id="desertDustCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-75"></canvas>
+
+    <!-- Sticky Route 66 Iron & Leather Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-espressoDeep/95 backdrop-blur-md border-b-2 border-antiqueBrass/80 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Emblem -->
+            <a href="#mile-0" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 flex items-center justify-center bg-leatherWarm border-2 border-desertGold rounded-lg text-canyonSand font-western text-lg shadow-inner group-hover:bg-burntAmber transition">
+                    66
+                </div>
+                <div>
+                    <div class="font-cinzel font-bold text-lg sm:text-xl tracking-wider text-canyonSand leading-none">MAVERICK WILDER</div>
+                    <div class="font-courier text-[10px] text-sunOchre tracking-[0.22em] mt-0.5">KANSAS • EST. 1871 - 1994</div>
+                </div>
+            </a>
+
+            <!-- Mile Markers Navigation -->
+            <nav class="hidden lg:flex items-center gap-5 font-courier text-xs tracking-wider">
+                <a href="#mile-01" class="text-dustySand/80 hover:text-canyonSand transition flex items-center gap-1.5">
+                    <span class="text-desertGold font-bold">MILE 01</span> KANSAS
+                </a>
+                <a href="#mile-02" class="text-dustySand/80 hover:text-canyonSand transition flex items-center gap-1.5">
+                    <span class="text-burntAmber font-bold">MILE 02</span> AILE SANDIGI
+                </a>
+                <a href="#mile-03" class="text-dustySand/80 hover:text-canyonSand transition flex items-center gap-1.5">
+                    <span class="text-desertGold font-bold">MILE 03</span> UNIFORMA
+                </a>
+                <a href="#mile-04" class="text-dustySand/80 hover:text-canyonSand transition flex items-center gap-1.5">
+                    <span class="text-burntAmber font-bold">MILE 04</span> REAPERS MC
+                </a>
+                <a href="#mile-05" class="text-dustySand/80 hover:text-canyonSand transition flex items-center gap-1.5">
+                    <span class="text-desertGold font-bold">MILE 05</span> 2026 OTOYOL
+                </a>
+                <a href="#brotherhood" class="text-dustySand/80 hover:text-canyonSand transition flex items-center gap-1.5">
+                    <span class="text-sunOchre font-bold">MILE 06</span> KADRO
+                </a>
+            </nav>
+
+            <!-- Odometer & Quick V-Twin Ignition -->
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-2 bg-leatherDark border border-saddleMid px-3 py-1.5 rounded">
+                    <i class="fa-solid fa-compass text-desertGold text-xs compass-spin"></i>
+                    <span class="font-courier text-xs text-dustySand">MILE <span id="mileCounter" class="text-canyonSand font-bold">000</span></span>
+                </div>
+
+                <button id="navEngineBtn" onclick="toggleEngineAudio()" class="flex items-center gap-2 px-3.5 py-1.5 rounded border border-desertGold bg-leatherWarm hover:bg-burntAmber text-canyonSand font-cinzel font-bold text-xs tracking-widest uppercase transition cursor-pointer shadow-md">
+                    <i class="fa-solid fa-motorcycle text-sunOchre"></i>
+                    <span id="navEngineText">REV ENGINE</span>
+                </button>
+            </div>
+        </div>
+        <!-- Dark Bronze Highway Progress Bar -->
+        <div class="w-full h-[3px] bg-leatherDark">
+            <div id="scrollProgressBar" class="h-full bg-gradient-to-r from-burntAmber via-antiqueBrass to-sunOchre w-0 transition-all duration-75"></div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- HERO SECTION: ROUTE 66 & DARK KANSAS HORIZON -->
+    <!-- ========================================================= -->
+    <section id="mile-0" class="relative min-h-screen flex flex-col items-center justify-center pt-24 pb-20 px-4 border-b-4 border-antiqueBrass overflow-hidden">
+        <!-- Heavy Dusk & Iron Horizon Gradient -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(143,107,62,0.16)_0%,_rgba(140,59,30,0.11)_36%,_rgba(22,14,9,0.95)_76%,_#0d0805_100%)] z-0"></div>
+
+        <!-- Muted Dusk Glow -->
+        <div class="absolute top-20 w-80 h-80 sm:w-[440px] sm:h-[440px] rounded-full bg-gradient-to-b from-desertGold/15 via-burntAmber/10 to-transparent blur-3xl pointer-events-none z-0"></div>
+
+        <!-- Layered Canyon / Mesa Silhouettes -->
+        <svg viewBox="0 0 1440 260" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-40 sm:h-56 pointer-events-none z-0 opacity-95">
+            <path d="M0 190 L120 190 L155 130 L290 130 L325 185 L520 185 L560 110 L740 110 L785 180 L980 180 L1030 125 L1190 125 L1235 190 L1440 190 L1440 260 L0 260 Z" fill="#160e09" opacity="0.9"/>
+            <path d="M0 215 L210 215 L245 165 L410 165 L450 220 L840 220 L890 155 L1080 155 L1125 215 L1440 215 L1440 260 L0 260 Z" fill="#0d0805"/>
+        </svg>
+
+        <div class="relative z-10 max-w-6xl mx-auto text-center flex flex-col items-center">
+            
+            <!-- Rotating Aged Brass Compass & Route 66 Shield -->
+            <div class="relative flex items-center justify-center mb-5">
+                <svg width="144" height="144" viewBox="0 0 160 160" class="compass-spin opacity-55">
+                    <circle cx="80" cy="80" r="74" stroke="#8f6b3e" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>
+                    <circle cx="80" cy="80" r="64" stroke="#6e502c" stroke-width="1" fill="none"/>
+                    <polygon points="80,2 84,16 76,16" fill="#a88454"/>
+                    <polygon points="80,158 84,144 76,144" fill="#8f6b3e"/>
+                    <polygon points="2,80 16,76 16,84" fill="#8f6b3e"/>
+                    <polygon points="158,80 144,76 144,84" fill="#8f6b3e"/>
+                </svg>
+
+                <div class="absolute route-shield">
+                    <svg width="102" height="108" viewBox="0 0 120 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M60 4L112 20V62C112 92 88 112 60 121C32 112 8 92 8 62V20L60 4Z" fill="#160e09" stroke="#8f6b3e" stroke-width="4"/>
+                        <path d="M60 11L104 25V61C104 86 84 104 60 112C36 104 16 86 16 61V25L60 11Z" stroke="#6e502c" stroke-width="1.5" stroke-dasharray="4 3"/>
+                        <text x="60" y="36" fill="#a88454" font-family="Cinzel, serif" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="3">US 66</text>
+                        <text x="60" y="81" fill="#dfd2bc" font-family="Rye, serif" font-size="42" text-anchor="middle">66</text>
+                        <text x="60" y="99" fill="#8f6b3e" font-family="Courier Prime, monospace" font-size="9" font-weight="bold" text-anchor="middle" letter-spacing="1.5">KANSAS TO NOWHERE</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Subtitle Badge -->
+            <div class="inline-flex items-center gap-3 px-5 py-1.5 rounded-full bg-leatherDark/95 border border-antiqueBrass/80 mb-4 shadow-lg">
+                <i class="fa-solid fa-compass text-sunOchre text-xs"></i>
+                <span class="font-courier text-xs sm:text-sm text-sunOchre tracking-[0.2em] uppercase font-bold">
+                    KANSAS • 01.11.1994 • EX-REAPERS MC PRESIDENT • LONE DRIFTER
+                </span>
+            </div>
+
+            <!-- Monumental Western Nameplate -->
+            <h1 class="font-western text-5xl sm:text-7xl md:text-8xl tracking-[0.06em] text-desert-gold uppercase leading-tight mb-5 heat-haze">
+                MAVERICK WILDER
+            </h1>
+
+            <!-- ========================================================= -->
+            <!-- FOTOGRAF 01: MAVERICK WILDER ANA KARAKTER PORTRESI -->
+            <!-- ========================================================= -->
+            <div class="w-full max-w-3xl mb-7">
+                <div class="leather-card rounded-xl p-3 sm:p-4 border-2 border-antiqueBrass shadow-2xl">
+                    <span class="brass-rivet top-2 left-2"></span>
+                    <span class="brass-rivet top-2 right-2"></span>
+                    <span class="brass-rivet bottom-2 left-2"></span>
+                    <span class="brass-rivet bottom-2 right-2"></span>
+
+                    <div class="western-photo-frame rounded-lg h-72 sm:h-96 w-full flex items-center justify-center">
+                        <!-- [URL YAPISTIR - 01]: Asagidaki src="" tirnaklarinin icine Maverick Wilder ANA PORTRE linkini yapistir -->
+                        <img src="https://i.hizliresim.com/cotzbjd8.png" alt="Maverick Wilder Ana Portre" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center p-6 text-center">
+                            <i class="fa-solid fa-camera-retro text-3xl text-desertGold mb-2"></i>
+                            <div class="font-cinzel font-bold text-base text-canyonSand tracking-wider">MAVERICK WILDER — ANA KARAKTER PORTRESI</div>
+                            <div class="font-courier text-xs text-sunOchre mt-1">Kod icindeki <span class="underline font-bold">BURAYA_ANA_PORTRE_URL</span> alanina gorsel linkini yapistirin.</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 py-2.5 px-4 rounded bg-gradient-to-r from-espressoDeep via-saddleLeather to-espressoDeep border border-saddleMid font-courier text-xs sm:text-sm text-canyonSand font-bold tracking-[0.25em] uppercase">
+                        LONE RIDER • FORMER PRESIDENT • CARRYING THE PAST
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vibrating Tarnished Bronze Guitar Strings -->
+            <div class="w-full max-w-xl my-3 flex flex-col gap-1.5 opacity-80">
+                <div class="h-[1.5px] w-full bg-gradient-to-r from-transparent via-sunOchre to-transparent guitar-string"></div>
+                <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-burntAmber to-transparent guitar-string"></div>
+                <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-dustySand to-transparent guitar-string"></div>
+            </div>
+
+            <!-- Opening Literary Quote -->
+            <p class="font-serifBody italic text-lg sm:text-xl text-dustySand max-w-3xl leading-relaxed mt-2 mb-8 px-3">
+                "Bir insanı değerli yapan şey, hiç hata yapmamış olması değildi; hatalarına rağmen kim olduğuyla yüzleşebilmesiydi. Kansas'ın soğuk rüzgârından uçsuz bucaksız çöl otoyollarına... O, kendi geçmişini sırtında taşıyan bir yolcuydu."
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="revEngineAndEnter()" class="px-8 py-4 bg-gradient-to-r from-[#592311] via-[#754f28] to-[#592311] hover:brightness-110 text-canyonSand font-cinzel font-black text-sm sm:text-base tracking-[0.18em] uppercase border-2 border-sunOchre rounded-md shadow-[0_12px_32px_rgba(0,0,0,0.85)] transition transform hover:-translate-y-0.5 flex items-center gap-3 cursor-pointer">
+                    <i class="fa-solid fa-motorcycle text-lg text-sunOchre"></i> REV ENGINE &amp; ENTER
+                </button>
+                <a href="#mile-02" class="px-7 py-4 bg-leatherDark/95 hover:bg-leatherWarm text-canyonSand font-cinzel font-bold text-sm sm:text-base tracking-[0.18em] uppercase border-2 border-antiqueBrass rounded-md transition flex items-center gap-3">
+                    <i class="fa-solid fa-box-open text-sunOchre"></i> WILDER AILE SANDIGI
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MAIN ROUTE 66 TIMELINE CONTAINER -->
+    <!-- ========================================================= -->
+    <main class="relative max-w-6xl mx-auto px-4 sm:px-6 py-20">
+
+        <!-- Central Animated Dark Highway Line (Desktop) -->
+        <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-11 -translate-x-1/2 bg-leatherDark/95 border-x-2 border-antiqueBrass/60 z-0 shadow-inner">
+            <div class="w-1 h-full mx-auto highway-line opacity-65"></div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER I: KANSAS'IN SOGUK RUZGARI (1994) -->
+        <!-- ========================================================= -->
+        <section id="mile-01" class="relative z-10 mb-28 reveal-node">
+            <!-- Route 66 Milestone Banner Header -->
+            <div class="flex flex-col items-center mb-12">
+                <div class="milestone-header-box rounded-xl overflow-hidden max-w-2xl w-full text-center">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <div class="px-6 py-4 flex flex-col items-center">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1 rounded-full bg-espressoDeep border border-antiqueBrass mb-2">
+                            <span class="font-western text-xs text-sunOchre">ROUTE 66</span>
+                            <span class="text-burntAmber">•</span>
+                            <span class="font-courier text-xs text-canyonSand tracking-[0.25em] font-bold">MILE 01</span>
+                        </div>
+                        <h2 class="font-western text-2xl sm:text-4xl text-canyonSand tracking-wider uppercase drop-shadow">
+                            KANSAS'IN SOGUK RUZGARI
+                        </h2>
+                    </div>
+                    <div class="milestone-parchment-strip px-5 py-2 font-courier text-xs sm:text-sm font-bold tracking-[0.2em] uppercase flex flex-wrap items-center justify-center gap-3">
+                        <span>01 KASIM 1994</span>
+                        <span>•</span>
+                        <span>KANSAS TOPRAKLARI</span>
+                        <span>•</span>
+                        <span>WILDER CIFTLIGI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+                <!-- Left Visual Dossier & Chapter 1 Photo -->
+                <div class="md:col-span-5 leather-card rounded-lg p-6 flex flex-col justify-between">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 left-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 right-2.5"></span>
+
+                    <div>
+                        <div class="western-photo-frame rounded h-60 w-full mb-5 flex items-center justify-center">
+                            <!-- [URL YAPISTIR - 02]: Asagidaki src="" icine BOLUM 1 (Kansas / Ciftlik) fotograf linkini yapistir -->
+                            <img src="https://i.hizliresim.com/jfzww4rq.png" alt="Maverick Wilder Kansas Yillari" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden flex-col items-center justify-center p-4 text-center">
+                                <i class="fa-solid fa-image text-2xl text-desertGold mb-2"></i>
+                                <div class="font-cinzel font-bold text-xs text-canyonSand">KANSAS CIFTLIGI / COCUKLUK</div>
+                                <div class="font-courier text-[11px] text-sunOchre mt-1">BURAYA_BOLUM_1_KANSAS_URL</div>
+                            </div>
+                        </div>
+
+                        <h3 class="font-cinzel font-bold text-lg text-sunOchre uppercase tracking-wider mb-3 border-b border-saddleMid pb-2">
+                            IKI FARKLI DUNYA ARASINDA
+                        </h3>
+                        <ul class="space-y-3 font-courier text-xs text-dustySand">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-medal text-desertGold mt-0.5"></i>
+                                <span><strong class="text-canyonSand">BABA (SUBAY):</strong> Emir-komuta zinciri, katı disiplin, sözünün arkasında durmak ve duyguları bir kenara bırakmak.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-feather text-burntAmber mt-0.5"></i>
+                                <span><strong class="text-canyonSand">ANNE (YERLI KOKEN):</strong> Bitkiler, doğal yöntemler, yaraları sarmadan önce insanı dinlemek ve ruhun yüklerini anlamak.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-wrench text-sunOchre mt-0.5"></i>
+                                <span><strong class="text-canyonSand">CIFTLIK KURALI:</strong> Bir eşyanın değeri ne kadar güzel göründüğüyle değil, ne kadar işe yaradığıyla ölçülür.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-3 border-t border-saddleMid/60 font-courier text-[11px] text-dustySand/75 flex justify-between">
+                        <span>KAYIT: MAVERICK WILDER (JR.)</span>
+                        <span class="text-sunOchre font-bold">"JR. EKINI REDDETTI"</span>
+                    </div>
+                </div>
+
+                <!-- Right Complete Literary Narrative -->
+                <div class="md:col-span-7 leather-card rounded-lg p-7 sm:p-9">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 left-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 right-2.5"></span>
+
+                    <div class="font-courier text-xs text-sunOchre tracking-[0.22em] uppercase mb-2 font-bold border-b border-antiqueBrass/60 pb-2">
+                        ARSIV KAYDI #01 // DOGUM, CIFTLIK DISIPLINI VE SESSIZLIK
+                    </div>
+
+                    <div class="space-y-4 font-serifBody text-dustySand text-base leading-relaxed text-justify mt-4">
+                        <p>
+                            Kansas'ta sonbaharın kendini kışa bırakmaya hazırlandığı günlerden biriydi. Rüzgâr, geniş düzlüklerin üzerinden geçerken kurumuş otları eğiyor, ufuk çizgisine kadar uzanan tarlaların üzerinde soğuk bir sessizlik bırakıyordu. Küçük yerleşim yerlerinde hayat, büyük şehirlerdeki gibi aceleyle akmazdı. İnsanlar birbirini tanır, kimin hangi çiftlikte yaşadığını, kimin hangi kamyondan indiğini, kimin hangi aileye mensup olduğunu bilirdi. <strong class="text-canyonSand">1 Kasım 1994</strong> tarihinde, Wilder ailesinin evinde bir çocuk dünyaya geldi: <span class="text-sunOchre font-semibold">Maverick Wilder</span>.
+                        </p>
+                        <p>
+                            Aile kayıtlarında adına eklenen <em>"Jr."</em> ibaresi, onu kendisinden önce yaşamış bir adamdan ayırmak için kullanılan basit bir tanımlamaydı. Fakat Maverick büyüdükçe bu ekin kendisine ait hissettirmediğini fark edecekti. O, bir başkasının gölgesinde yaşayan ikinci bir isim değildi. Wilder soyadını taşıyordu ve bunun kendisi için yeterli olduğuna inanıyordu. Eski ahşap yapıların, geniş bir avlunun, hayvan barınaklarının ve yıllardır kullanılan tarım ekipmanlarının bulunduğu bu çiftlik evinde hiçbir şey yalnızca görüntüsü için tutulmazdı. Bir eşyanın değeri, ne kadar güzel göründüğüyle değil, ne kadar işe yaradığıyla ölçülürdü. Maverick'in çocukluğunu şekillendirecek ilk şey de tam olarak buydu: işe yaramak.
+                        </p>
+                        <p>
+                            Askerî geçmişi olan subay babası, evi emir-komuta zinciri, sorumluluk ve görev bilinci üzerine kurmuştu. Sevgisini sözcüklerle göstermez; oğlunun başını okşamak yerine ona bir iş öğretir, onu teselli etmek yerine ayağa kalkmasını beklerdi. Annesi ise ailesinin yerli Amerikan kökenlerinden gelen geleneklerini, bitkileri, doğal yöntemleri ve insanlara bakmayı bilen eski alışkanlıkları yaşatmaya çalışıyordu. Maverick annesinden insanlara dikkat etmeyi öğrendi; babasından ise gerektiğinde duygularını bir kenara bırakıp sorumluluk almayı.
+                        </p>
+                        <p>
+                            Sabahları hayvanların bakımı, çitlerin kontrol edilmesi, bozulan bir traktörün tamiri ve yapılan hatanın ağır bedeli onu yaşıtlarına kıyasla daha sorumluluk sahibi, kontrollü ve içine kapanık bir çocuk hâline getirdi. Geniş Kansas gökyüzünün altında yalnız kalmaktan rahatsız olmazdı; sessizlik ona boşluk gibi gelmez, aksine insanların yanında söyleyemediklerini kendi kendine düşünebildiği bir alan sunardı.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER II: WILDER AILE SANDIGI & ARSIV KAYDI (ALT ALTA ACIK) -->
+        <!-- ========================================================= -->
+        <section id="mile-02" class="relative z-10 mb-28 reveal-node">
+            <!-- Route 66 Milestone Banner Header -->
+            <div class="flex flex-col items-center mb-12">
+                <div class="milestone-header-box rounded-xl overflow-hidden max-w-2xl w-full text-center">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <div class="px-6 py-4 flex flex-col items-center">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1 rounded-full bg-espressoDeep border border-burntAmber/90 mb-2">
+                            <span class="font-western text-xs text-burntAmber">ROUTE 66</span>
+                            <span class="text-desertGold">•</span>
+                            <span class="font-courier text-xs text-canyonSand tracking-[0.25em] font-bold">MILE 02</span>
+                        </div>
+                        <h2 class="font-western text-2xl sm:text-4xl text-canyonSand tracking-wider uppercase drop-shadow">
+                            ESKI BIR ISIM, ESKI BIR FOTOGRAF
+                        </h2>
+                    </div>
+                    <div class="milestone-parchment-strip px-5 py-2 font-courier text-xs sm:text-sm font-bold tracking-[0.2em] uppercase flex flex-wrap items-center justify-center gap-3">
+                        <span>01 KASIM 1871</span>
+                        <span>•</span>
+                        <span>123 YILLIK KOPRU</span>
+                        <span>•</span>
+                        <span>WILDER AILE SANDIGI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-10">
+                <!-- Chapter II Narrative + Photo -->
+                <div class="leather-card rounded-lg p-7 sm:p-9">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 left-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 right-2.5"></span>
+
+                    <div class="font-courier text-xs text-burntAmber tracking-[0.22em] uppercase mb-2 font-bold border-b border-antiqueBrass/60 pb-2">
+                        ARSIV KAYDI #02 // AYNI GUN, AYNI AY, AYNI SOYADI TASIYAN IKI ADAM
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center mt-5">
+                        <div class="lg:col-span-8 space-y-4 font-serifBody text-dustySand text-base leading-relaxed text-justify">
+                            <p>
+                                Wilder ailesinin geçmişi, evin içinde anlatılan birkaç aile hikâyesinden ibaret değildi. Çiftliğin eski bölümlerinde, yıllardır açılmamış sandıklar ve önceki kuşaklardan kalan belgeler bulunuyordu. Maverick henüz çocukken o sandıklardan birinde eski bir fotoğraf ve bir günlükle karşılaştı. Fotoğraftaki adamın adı da <strong class="text-sunOchre">Maverick Wilder</strong>'dı. <strong class="text-canyonSand">1 Kasım 1871</strong> tarihinde doğmuştu. Modern Maverick'in doğum tarihiyle arasında tam <strong>123 yıl</strong> bulunuyordu; aynı gün, aynı ay ve aynı soyadı taşıyan iki adam.
+                            </p>
+                            <p>
+                                Fotoğraftaki adam, eski Amerikan sınır yerleşimlerinde yaşamış bir doktordu. Yolculukların günler, bazen haftalar sürdüğü; insanların çoğu zaman kendi imkânlarıyla hayatta kalmaya çalıştığı yıllardı. Babası ona nasıl ayakta kalacağını, çiftlik nasıl çalışacağını öğretiyordu; bu eski adam ise insanın ayakta kalırken kendisinden neler kaybedebileceğini düşünmesine neden oluyordu.
+                            </p>
+                            <p>
+                                Maverick'in gözünde bir insanı değerli yapan şey, hiç hata yapmamış olması değildi; hatalarına rağmen kim olduğuyla yüzleşebilmesiydi. Yıllar geçtikçe deftere yeniden döndü ve bazen bir karar vermeden önce kendisini, sanki 1871 doğumlu o yaşlı adamın karşısında hesap veriyormuş gibi hissetti.
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-4">
+                            <div class="western-photo-frame rounded h-64 w-full flex items-center justify-center">
+                                <!-- [URL YAPISTIR - 03]: Asagidaki src="" icine BOLUM 2 (Eski Gunluk & Sandik) fotograf linkini yapistir -->
+                                <img src="https://i.hizliresim.com/rhdnciuc.png" alt="1871 Gunluk ve Sandik Yadigari" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="hidden flex-col items-center justify-center p-4 text-center">
+                                    <i class="fa-solid fa-book-open text-2xl text-desertGold mb-2"></i>
+                                    <div class="font-cinzel font-bold text-xs text-canyonSand">1871 GUNLUK &amp; YADIGAR</div>
+                                    <div class="font-courier text-[11px] text-sunOchre mt-1">BURAYA_BOLUM_2_GUNLUK_URL</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- WILDER AILE SANDIGI: MAVERICK WILDER FOTOGRAF ARSIVI & ALT ALTA GUNLUK SAYFALARI -->
+                <!-- ========================================================= -->
+                <div class="leather-card rounded-xl p-6 sm:p-9 border-2 border-antiqueBrass">
+                    <span class="brass-rivet top-3 left-3"></span>
+                    <span class="brass-rivet top-3 right-3"></span>
+                    <span class="brass-rivet bottom-3 left-3"></span>
+                    <span class="brass-rivet bottom-3 right-3"></span>
+
+                    <!-- Chest Top Title -->
+                    <div class="border-b-2 border-saddleMid pb-5 mb-7">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-espressoDeep border border-antiqueBrass rounded text-xs font-courier text-sunOchre mb-2 font-bold">
+                            <i class="fa-solid fa-box-open"></i> WILDER AILE SANDIGI • FOTOGRAF VE BELGE ARSIVI
+                        </div>
+                        <h3 class="font-western text-2xl sm:text-3xl text-canyonSand tracking-wide">
+                            MAVERICK WILDER FOTOGRAF ARSIVI (1871 — 1994 — 2026)
+                        </h3>
+                        <p class="font-courier text-xs text-dustySand/75 mt-1">
+                            Sandıktan çıkan tarihi portreler ve Maverick Wilder'ın yaşamından arşiv kareleri.
+                        </p>
+                    </div>
+
+                    <!-- Top Row: 3 Primary Archive Photo Frames -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <!-- Archive Photo 1 -->
+                        <div class="bg-espressoDeep/95 border border-saddleMid p-3 rounded-lg">
+                            <div class="western-photo-frame rounded h-64 w-full flex items-center justify-center">
+                                <!-- [URL YAPISTIR - 04]: Asagidaki src="" icine 1871 Dr. Maverick Wilder portre linkini yapistir -->
+                                <img src="https://i.hizliresim.com/gwk2mpud.png" alt="1871 Dr. Maverick Wilder" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="hidden flex-col items-center justify-center p-4 text-center">
+                                    <i class="fa-solid fa-user-tie text-2xl text-desertGold mb-2"></i>
+                                    <div class="font-cinzel font-bold text-xs text-canyonSand">1871 DR. MAVERICK WILDER</div>
+                                    <div class="font-courier text-[10px] text-sunOchre mt-1">BURAYA_ARSIV_1871_PORTRE_URL</div>
+                                </div>
+                            </div>
+                            <div class="mt-2.5 flex justify-between items-center font-courier text-[11px] text-dustySand">
+                                <span class="font-bold text-sunOchre">ARSIV #1871-A</span>
+                                <span>01 KASIM 1871 PORTRE</span>
+                            </div>
+                        </div>
+
+                        <!-- Archive Photo 2 -->
+                        <div class="bg-espressoDeep/95 border border-saddleMid p-3 rounded-lg">
+                            <div class="western-photo-frame rounded h-64 w-full flex items-center justify-center">
+                                <!-- [URL YAPISTIR - 05]: Asagidaki src="" icine Modern Maverick Wilder (1994) portre linkini yapistir -->
+                                <img src="https://i.hizliresim.com/8buwdc6b.png" alt="Modern Maverick Wilder Portresi" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="hidden flex-col items-center justify-center p-4 text-center">
+                                    <i class="fa-solid fa-camera text-2xl text-burntAmber mb-2"></i>
+                                    <div class="font-cinzel font-bold text-xs text-canyonSand">MAVERICK WILDER (1994)</div>
+                                    <div class="font-courier text-[10px] text-sunOchre mt-1">BURAYA_ARSIV_MODERN_PORTRE_URL</div>
+                                </div>
+                            </div>
+                            <div class="mt-2.5 flex justify-between items-center font-courier text-[11px] text-dustySand">
+                                <span class="font-bold text-burntAmber">ARSIV #1994-B</span>
+                                <span>123 YIL SONRAKI ADASI</span>
+                            </div>
+                        </div>
+
+                        <!-- Archive Photo 3 -->
+                        <div class="bg-espressoDeep/95 border border-saddleMid p-3 rounded-lg">
+                            <div class="western-photo-frame rounded h-64 w-full flex items-center justify-center">
+                                <!-- [URL YAPISTIR - 06]: Asagidaki src="" icine Maverick Wilder Yadigar / Saha Fotografini yapistir -->
+                                <img src="https://i.hizliresim.com/3hpwnim7.png" alt="Maverick Wilder Saha Kaydi" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="hidden flex-col items-center justify-center p-4 text-center">
+                                    <i class="fa-solid fa-images text-2xl text-desertGold mb-2"></i>
+                                    <div class="font-cinzel font-bold text-xs text-canyonSand">SAHA &amp; YOL ARSIVI</div>
+                                    <div class="font-courier text-[10px] text-sunOchre mt-1">BURAYA_ARSIV_YADIGAR_URL</div>
+                                </div>
+                            </div>
+                            <div class="mt-2.5 flex justify-between items-center font-courier text-[11px] text-dustySand">
+                                <span class="font-bold text-sunOchre">ARSIV #2026-C</span>
+                                <span>KANSAS - OTOYOL KAYDI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Second Row: 2 Wide Extra Archive Photo Frames for Maverick Wilder -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                        <!-- Extra Archive Photo 4 -->
+                        <div class="bg-espressoDeep/95 border border-saddleMid p-3 rounded-lg">
+                            <div class="western-photo-frame rounded h-64 w-full flex items-center justify-center">
+                                <!-- [URL YAPISTIR - 07]: Asagidaki src="" icine Maverick Wilder Ekstra Arsiv Fotografi 1 linkini yapistir -->
+                                <img src="https://i.hizliresim.com/h557zwkq.png" alt="Maverick Wilder Arsiv Kare 4" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="hidden flex-col items-center justify-center p-4 text-center">
+                                    <i class="fa-solid fa-film text-2xl text-desertGold mb-2"></i>
+                                    <div class="font-cinzel font-bold text-xs text-canyonSand">MAVERICK WILDER • OZEL ARSIV #04</div>
+                                    <div class="font-courier text-[10px] text-sunOchre mt-1">BURAYA_ARSIV_EKSTRA_1_URL</div>
+                                </div>
+                            </div>
+                            <div class="mt-2.5 flex justify-between items-center font-courier text-[11px] text-dustySand">
+                                <span class="font-bold text-sunOchre">DOSYA #04</span>
+                                <span>KARAKTER FOTOGRAFI</span>
+                            </div>
+                        </div>
+
+                        <!-- Extra Archive Photo 5 -->
+                        <div class="bg-espressoDeep/95 border border-saddleMid p-3 rounded-lg">
+                            <div class="western-photo-frame rounded h-64 w-full flex items-center justify-center">
+                                <!-- [URL YAPISTIR - 08]: Asagidaki src="" icine Maverick Wilder Ekstra Arsiv Fotografi 2 linkini yapistir -->
+                                <img src="https://i.hizliresim.com/lvwbyste.png" alt="Maverick Wilder Arsiv Kare 5" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="hidden flex-col items-center justify-center p-4 text-center">
+                                    <i class="fa-solid fa-film text-2xl text-desertGold mb-2"></i>
+                                    <div class="font-cinzel font-bold text-xs text-canyonSand">MAVERICK WILDER • OZEL ARSIV #05</div>
+                                    <div class="font-courier text-[10px] text-sunOchre mt-1">BURAYA_ARSIV_EKSTRA_2_URL</div>
+                                </div>
+                            </div>
+                            <div class="mt-2.5 flex justify-between items-center font-courier text-[11px] text-dustySand">
+                                <span class="font-bold text-sunOchre">DOSYA #05</span>
+                                <span>KARAKTER FOTOGRAFI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stacked Vertically: All 4 Open Parchment Diary Sheets -->
+                    <div class="flex flex-col gap-6">
+                        <!-- Sheet 1 -->
+                        <div class="parchment-sheet rounded-lg p-6 sm:p-7 border-2 border-[#5c3c20]">
+                            <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-[#5c3c20]/40 pb-2.5 mb-3">
+                                <span class="font-courier text-xs sm:text-sm text-[#4a2e16] font-bold uppercase tracking-wider">
+                                    GUNLUK SAYFA 01 // 14 EKIM 1898 — KANSAS SINIR YERLESIMI
+                                </span>
+                                <span class="px-2.5 py-0.5 bg-[#160e09] text-[#dfd2bc] font-courier text-[11px] rounded">EL YAZMASI #01</span>
+                            </div>
+                            <p class="font-serifBody italic text-[#160e09] text-base sm:text-lg leading-relaxed">
+                                "Bugün fırtına dinmeden kasabaya ulaştım. Kurşun yarasından çok, insanların birbirine duyduğu öfkeyi temizlemek yoruyor elimi. Bir adamı ayakta tutmak kolaydır; asıl mesele, o adam ayağa kalktığında ruhundan geriye ne kaldığıdır."
+                            </p>
+                            <div class="mt-4 pt-2 border-t border-[#5c3c20]/30 font-courier text-xs text-[#3d2512] font-bold text-right">
+                                — Dr. Maverick Wilder (01.11.1871)
+                            </div>
+                        </div>
+
+                        <!-- Sheet 2 -->
+                        <div class="parchment-sheet rounded-lg p-6 sm:p-7 border-2 border-[#5c3c20]">
+                            <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-[#5c3c20]/40 pb-2.5 mb-3">
+                                <span class="font-courier text-xs sm:text-sm text-[#4a2e16] font-bold uppercase tracking-wider">
+                                    GUNLUK SAYFA 02 // 02 MART 1903 — ESKI KERVAN YOLU
+                                </span>
+                                <span class="px-2.5 py-0.5 bg-[#160e09] text-[#dfd2bc] font-courier text-[11px] rounded">EL YAZMASI #02</span>
+                            </div>
+                            <p class="font-serifBody italic text-[#160e09] text-base sm:text-lg leading-relaxed">
+                                "Yanlış bir kararın bedelini bazen yalnızca kararı veren ödemez; etrafındaki masumlar da o ateşin içinde yanar. Sınırda hayatta kalmak için sertleşmek zorundasın, ama vicdanını tamamen susturduğun gün artık yaşamıyorsun demektir."
+                            </p>
+                            <div class="mt-4 pt-2 border-t border-[#5c3c20]/30 font-courier text-xs text-[#3d2512] font-bold text-right">
+                                — Dr. Maverick Wilder (01.11.1871)
+                            </div>
+                        </div>
+
+                        <!-- Sheet 3 -->
+                        <div class="parchment-sheet rounded-lg p-6 sm:p-7 border-2 border-[#5c3c20]">
+                            <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-[#5c3c20]/40 pb-2.5 mb-3">
+                                <span class="font-courier text-xs sm:text-sm text-[#4a2e16] font-bold uppercase tracking-wider">
+                                    GUNLUK SAYFA 03 // 19 AGUSTOS 1907 — TOZLU OVADAKI KULUBE
+                                </span>
+                                <span class="px-2.5 py-0.5 bg-[#160e09] text-[#dfd2bc] font-courier text-[11px] rounded">EL YAZMASI #03</span>
+                            </div>
+                            <p class="font-serifBody italic text-[#160e09] text-base sm:text-lg leading-relaxed">
+                                "Bazen geceleri lambayı söndürüp kendi ellerime bakıyorum. İyileştirdiğim kadar kaybettiğim hayatlar da oldu. İnsan kusursuz bir taş heykeli değildir; çatlaklarıyla, pişmanlıklarıyla ve taşıdığı yüklerle insandır."
+                            </p>
+                            <div class="mt-4 pt-2 border-t border-[#5c3c20]/30 font-courier text-xs text-[#3d2512] font-bold text-right">
+                                — Dr. Maverick Wilder (01.11.1871)
+                            </div>
+                        </div>
+
+                        <!-- Sheet 4 -->
+                        <div class="parchment-sheet rounded-lg p-6 sm:p-7 border-2 border-[#5c3c20]">
+                            <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-[#5c3c20]/40 pb-2.5 mb-3">
+                                <span class="font-courier text-xs sm:text-sm text-[#4a2e16] font-bold uppercase tracking-wider">
+                                    GUNLUK SAYFA 04 // 01 KASIM 1911 — DOGUM GUNU NOTU
+                                </span>
+                                <span class="px-2.5 py-0.5 bg-[#160e09] text-[#dfd2bc] font-courier text-[11px] rounded">EL YAZMASI #04</span>
+                            </div>
+                            <p class="font-serifBody italic text-[#160e09] text-base sm:text-lg leading-relaxed">
+                                "Kırkıncı yaşıma girerken geride bıraktığım yollara bakıyorum. Benden sonra bu satırları okuyan bir Wilder olursa bilsin ki: Önemli olan hiç düşmemek değil, düştüğün yerdeki hakikatle yüzleşebilmektir."
+                            </p>
+                            <div class="mt-4 pt-2 border-t border-[#5c3c20]/30 font-courier text-xs text-[#3d2512] font-bold text-right">
+                                — Dr. Maverick Wilder (01.11.1871)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER III: SIYAH GIYSILER VE KIRILAN ZINCIR -->
+        <!-- ========================================================= -->
+        <section id="mile-03" class="relative z-10 mb-28 reveal-node">
+            <!-- Route 66 Milestone Banner Header -->
+            <div class="flex flex-col items-center mb-12">
+                <div class="milestone-header-box rounded-xl overflow-hidden max-w-2xl w-full text-center">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <div class="px-6 py-4 flex flex-col items-center">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1 rounded-full bg-espressoDeep border border-antiqueBrass mb-2">
+                            <span class="font-western text-xs text-sunOchre">ROUTE 66</span>
+                            <span class="text-burntAmber">•</span>
+                            <span class="font-courier text-xs text-canyonSand tracking-[0.25em] font-bold">MILE 03</span>
+                        </div>
+                        <h2 class="font-western text-2xl sm:text-4xl text-canyonSand tracking-wider uppercase drop-shadow">
+                            SIYAH GIYSILER VE KIRILAN ZINCIR
+                        </h2>
+                    </div>
+                    <div class="milestone-parchment-strip px-5 py-2 font-courier text-xs sm:text-sm font-bold tracking-[0.2em] uppercase flex flex-wrap items-center justify-center gap-3">
+                        <span>METAL MUZIK</span>
+                        <span>•</span>
+                        <span>UNIFORMA</span>
+                        <span>•</span>
+                        <span>IHRAC</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+                <!-- Left Military Service & Chapter 3 Photo -->
+                <div class="md:col-span-5 leather-card rounded-lg p-6 flex flex-col justify-between">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 left-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 right-2.5"></span>
+
+                    <div>
+                        <div class="western-photo-frame rounded h-56 w-full mb-5 flex items-center justify-center">
+                            <!-- [URL YAPISTIR - 09]: Asagidaki src="" icine BOLUM 3 (Askerlik & Metal Donemi) fotograf linkini yapistir -->
+                            <img src="https://i.hizliresim.com/sto0qtok.png" alt="Maverick Wilder Askerlik ve Metal Donemi" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden flex-col items-center justify-center p-4 text-center">
+                                <i class="fa-solid fa-shield-halved text-2xl text-desertGold mb-2"></i>
+                                <div class="font-cinzel font-bold text-xs text-canyonSand">UNIFORMA / METAL DONEMI</div>
+                                <div class="font-courier text-[11px] text-sunOchre mt-1">BURAYA_BOLUM_3_ASKERLIK_URL</div>
+                            </div>
+                        </div>
+
+                        <div class="border border-burntAmber bg-espressoDeep/95 p-4 rounded mb-4">
+                            <div class="flex justify-between items-center border-b border-saddleMid pb-2 mb-3">
+                                <span class="font-courier text-xs text-dustySand">U.S. ARMY SERVICE DOSSIER</span>
+                                <span class="px-2 py-0.5 border border-burntAmber bg-burntAmber/30 text-canyonSand font-courier text-[10px] font-bold tracking-widest uppercase">
+                                    DISHONORABLE DISCHARGE
+                                </span>
+                            </div>
+                            <div class="space-y-2 font-courier text-xs">
+                                <div class="flex justify-between"><span class="text-dustySand/65">KATILIM YASI:</span> <span class="text-canyonSand">16 (EBEVEYN IZNI / BASKI)</span></div>
+                                <div class="flex justify-between"><span class="text-dustySand/65">UZMANLIK:</span> <span class="text-sunOchre">SAHA OPERASYON &amp; MEKANIK</span></div>
+                                <div class="flex justify-between"><span class="text-dustySand/65">SILAH ARKADASLARI:</span> <span class="text-canyonSand">D. MERCER &amp; T. REED</span></div>
+                                <div class="flex justify-between"><span class="text-dustySand/65">IHRAC NEDENI:</span> <span class="text-burntAmber font-bold">EMRE ITAATSIZLIK &amp; DARP</span></div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 bg-espressoDeep/90 border-l-4 border-desertGold font-courier text-xs text-canyonSand italic">
+                            "Babası ona itaat etmeyi öğretmişti. Ama Maverick hiçbir zaman sorgulamadan itaat eden biri olmayı öğrenemedi."
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-3 border-t border-saddleMid/60 font-courier text-[11px] text-dustySand/75 flex justify-between">
+                        <span>DURUM: UNIFORMA CIKARILDI</span>
+                        <span class="text-sunOchre font-bold">KANSAS TERK EDILDI</span>
+                    </div>
+                </div>
+
+                <!-- Right Complete Literary Narrative -->
+                <div class="md:col-span-7 leather-card rounded-lg p-7 sm:p-9">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 left-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 right-2.5"></span>
+
+                    <div class="font-courier text-xs text-sunOchre tracking-[0.22em] uppercase mb-2 font-bold border-b border-antiqueBrass/60 pb-2">
+                        ARSIV KAYDI #03 // ISYAN, SAHNE VE VICDAN KARARI
+                    </div>
+
+                    <div class="space-y-4 font-serifBody text-dustySand text-base leading-relaxed text-justify mt-4">
+                        <p>
+                            Ergenlik dönemine girdiğinde Maverick, babasının hayalindeki o düzenli ve örnek genç adam olmadığını açıkça ortaya koydu. Sert gitarlar, karanlık sözler, öfke ve yabancılaşma içeren <strong class="text-canyonSand">metal müzik</strong> onun kendini ifade ettiği alan oldu. Siyah kıyafetler giymeye, göz çevresinde siyah makyaj kullanmaya ve kalıcı dövmeler yaptırmaya başladı. On altı yaşına geldiğinde babasının baskısı ve gerekli ebeveyn izniyle, henüz çocuk sayılabilecek bir yaşta askerî yolun kapısından içeri sokuldu.
+                        </p>
+                        <p>
+                            Askerî eğitimlerde fiziksel dayanıklılığı ve mekanik sistemlere yatkınlığıyla kısa sürede öne çıktı; burada ileride kaderini paylaşacağı <strong class="text-sunOchre">Daniel Mercer</strong> ve <strong class="text-sunOchre">Thomas Reed</strong> ile sarsılmaz bir dostluk kurdu. Ancak ilk ciddi operasyonunda verilen emirlerin kusursuz olmadığını, sahadaki yanlış kararların masumların ve silah arkadaşlarının hayatına mal olabildiğini gördü. Geri dönmeyen yüzler hafızasına kazındı; o günden sonra 1871 doğumlu atasının günlüğüne çok daha sık sığınmaya başladı.
+                        </p>
+                        <p>
+                            Son büyük kırılma yine bir operasyon sırasında yaşandı. Üstlerinin uyguladığı planın hem kendi askerlerini hem de bölgedeki sivilleri gereksiz bir ölüme sürükleyeceğini gören Maverick, tartışmanın kapatılmasına boyun eğmedi. Vicdanıyla çelişen o emri uygulamayı reddetti ve üstüyle girdiği tartışma fiziksel kavgaya dönüştü. Disiplin soruşturması sonucunda <strong class="text-burntAmber">ordudan ihraç edildi</strong>. Kansas'a döndüğünde babasıyla arasındaki uçurum artık kapanamazdı; bu kez onu gönderen babası değildi, kendi kararıyla çiftliği geride bırakıp ayrıldı.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER IV: REAPERS MOTORCYCLE CLUB (2020) -->
+        <!-- ========================================================= -->
+        <section id="mile-04" class="relative z-10 mb-28 reveal-node">
+            <!-- Route 66 Milestone Banner Header -->
+            <div class="flex flex-col items-center mb-12">
+                <div class="milestone-header-box rounded-xl overflow-hidden max-w-2xl w-full text-center">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <div class="px-6 py-4 flex flex-col items-center">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1 rounded-full bg-espressoDeep border border-burntAmber/90 mb-2">
+                            <span class="font-western text-xs text-burntAmber">ROUTE 66</span>
+                            <span class="text-desertGold">•</span>
+                            <span class="font-courier text-xs text-canyonSand tracking-[0.25em] font-bold">MILE 04</span>
+                        </div>
+                        <h2 class="font-western text-2xl sm:text-4xl text-canyonSand tracking-wider uppercase drop-shadow">
+                            REAPERS MOTORCYCLE CLUB
+                        </h2>
+                    </div>
+                    <div class="milestone-parchment-strip px-5 py-2 font-courier text-xs sm:text-sm font-bold tracking-[0.2em] uppercase flex flex-wrap items-center justify-center gap-3">
+                        <span>2020 KURULUS</span>
+                        <span>•</span>
+                        <span>REAPERS BAR</span>
+                        <span>•</span>
+                        <span>KARDES KANI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="leather-card rounded-lg p-7 sm:p-10 border-2 border-antiqueBrass">
+                <span class="brass-rivet top-3 left-3"></span>
+                <span class="brass-rivet top-3 right-3"></span>
+                <span class="brass-rivet bottom-3 left-3"></span>
+                <span class="brass-rivet bottom-3 right-3"></span>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="font-courier text-xs text-burntAmber tracking-[0.22em] uppercase mb-2 font-bold border-b border-antiqueBrass/60 pb-2">
+                            ARSIV KAYDI #04 // DEMIR, MUZIK VE KIRMIZI CIZGI
+                        </div>
+
+                        <div class="space-y-4 font-serifBody text-dustySand text-base leading-relaxed text-justify mt-4">
+                            <p>
+                                Ordudan ayrıldıktan sonra bir başkasının kurallarına göre yaşamak istemeyen Maverick, özgürlüğü motosikletlerin üzerinde buldu. <strong class="text-canyonSand">2020 yılında</strong>, askerlik yıllarından tanıdığı dostları ve yolda edindiği kardeşleriyle birlikte kendi düzenini kurdu: <span class="text-sunOchre font-bold">Reapers Motorcycle Club</span>. Kurucu beşliden biri olarak doğrudan <strong>President</strong> koltuğuna oturdu.
+                            </p>
+                            <p>
+                                İlk büyük yatırımları olan <strong class="text-canyonSand">Reapers Bar</strong>, gündüzleri sıradan bir Amerikan barı gibi görünse de akşamları country, blues, southern rock ve metal tınılarının yükseldiği, arka tarafında kayıt stüdyosu barındıran bir sığınağa dönüştü. Silah kaçakçılığı kulübün karanlık tarafını büyütürken Maverick'in aşmak istemediği kesin bir sınırı vardı: <strong class="text-burntAmber">uyuşturucu ticareti</strong>.
+                            </p>
+                            <p>
+                                En yakın dostu ve sağ kolu <strong class="text-canyonSand">Daniel Mercer</strong>, kulübün büyümesi için uyuşturucu işine girmek isteyince kardeşlik ikiye bölündü. Ve o karanlık gece geldiğinde, yıllarca sırt sırta savaştığı kardeşiyle karşı karşıya kaldı. Maverick, o gece Daniel'ı kendi elleriyle öldürdü. Kendi kardeşini öldürmüştü ve bunu hayatının geri kalanında taşıyacaktı.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Reapers MC Photo & Conscience Box -->
+                    <div class="lg:col-span-5 flex flex-col gap-5">
+                        <div class="western-photo-frame rounded h-60 w-full flex items-center justify-center">
+                            <!-- [URL YAPISTIR - 10]: Asagidaki src="" icine BOLUM 4 (Reapers MC / Yelekli) fotograf linkini yapistir -->
+                            <img src="https://i.hizliresim.com/ekpsixah.png" alt="Maverick Wilder Reapers MC" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden flex-col items-center justify-center p-4 text-center">
+                                <i class="fa-solid fa-motorcycle text-2xl text-desertGold mb-2"></i>
+                                <div class="font-cinzel font-bold text-xs text-canyonSand">REAPERS MC • PRESIDENT</div>
+                                <div class="font-courier text-[11px] text-sunOchre mt-1">BURAYA_BOLUM_4_REAPERS_URL</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-saddleLeather to-espressoDeep border-2 border-burntAmber p-5 rounded-lg shadow-lg">
+                            <div class="font-cinzel font-bold text-lg text-canyonSand tracking-wider mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-scale-unbalanced text-sunOchre"></i> VICDANIN EN AGIR YUKU
+                            </div>
+                            <p class="font-serifBody italic text-sm text-canyonSand/90 leading-relaxed">
+                                "Hayatı boyunca pek çok şey kaybetmişti. Ama Daniel'ın ölümü bunların hiçbirine benzemedi. Çünkü bu kez kaybettiği insanın ölümünde kendi elleri vardı."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER V: SESSIZ VEDA VE YALNIZ YOLCU (2026) -->
+        <!-- ========================================================= -->
+        <section id="mile-05" class="relative z-10 mb-24 reveal-node">
+            <!-- Route 66 Milestone Banner Header -->
+            <div class="flex flex-col items-center mb-12">
+                <div class="milestone-header-box rounded-xl overflow-hidden max-w-2xl w-full text-center">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <div class="px-6 py-4 flex flex-col items-center">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1 rounded-full bg-espressoDeep border border-antiqueBrass mb-2">
+                            <span class="font-western text-xs text-sunOchre">ROUTE 66</span>
+                            <span class="text-burntAmber">•</span>
+                            <span class="font-courier text-xs text-canyonSand tracking-[0.25em] font-bold">MILE 05</span>
+                        </div>
+                        <h2 class="font-western text-2xl sm:text-4xl text-canyonSand tracking-wider uppercase drop-shadow">
+                            SESSIZ VEDA VE YALNIZ YOLCU
+                        </h2>
+                    </div>
+                    <div class="milestone-parchment-strip px-5 py-2 font-courier text-xs sm:text-sm font-bold tracking-[0.2em] uppercase flex flex-wrap items-center justify-center gap-3">
+                        <span>2026</span>
+                        <span>•</span>
+                        <span>SONSUZ OTOYOL</span>
+                        <span>•</span>
+                        <span>SIRTINDAKI GECMIS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <!-- Left Chapter 5 Photo & Saddlebag Inventory -->
+                <div class="md:col-span-5 leather-card rounded-lg p-6">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 left-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 right-2.5"></span>
+
+                    <div class="western-photo-frame rounded h-56 w-full mb-5 flex items-center justify-center">
+                        <!-- [URL YAPISTIR - 11]: Asagidaki src="" icine BOLUM 5 (2026 Yalniz Yolcu / Motosiklet) fotograf linkini yapistir -->
+                        <img src="https://i.hizliresim.com/zyms1dd2.png" alt="Maverick Wilder 2026 Yalniz Yolcu" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center p-4 text-center">
+                            <i class="fa-solid fa-road text-2xl text-desertGold mb-2"></i>
+                            <div class="font-cinzel font-bold text-xs text-canyonSand">2026 YOL &amp; MOTOSIKLET</div>
+                            <div class="font-courier text-[11px] text-sunOchre mt-1">BURAYA_BOLUM_5_YOLLAR_URL</div>
+                        </div>
+                    </div>
+
+                    <div class="font-courier text-xs text-sunOchre tracking-widest uppercase mb-1 font-bold">HEYBEDEKI ESYALAR</div>
+                    <h3 class="font-cinzel font-bold text-xl text-canyonSand tracking-wider mb-4 border-b border-saddleMid pb-2">
+                        GERIDE KALAN TEK MIRAS
+                    </h3>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3.5 p-3 bg-espressoDeep/95 border border-saddleMid rounded">
+                            <i class="fa-solid fa-motorcycle text-sunOchre text-lg"></i>
+                            <div>
+                                <div class="font-cinzel font-bold text-xs text-canyonSand uppercase">AGIR CRUISER MOTOSIKLET</div>
+                                <div class="font-courier text-[11px] text-dustySand/80">Hedefi olmayan otoyollardaki tek evi.</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3.5 p-3 bg-espressoDeep/95 border border-saddleMid rounded">
+                            <i class="fa-solid fa-guitar text-burntAmber text-lg"></i>
+                            <div>
+                                <div class="font-cinzel font-bold text-xs text-canyonSand uppercase">ESKI GITARI</div>
+                                <div class="font-courier text-[11px] text-dustySand/80">Bar sahnelerinde geçmişini anlatmadan çaldığı sesi.</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3.5 p-3 bg-espressoDeep/95 border border-saddleMid rounded">
+                            <i class="fa-solid fa-book-journal-whills text-parchmentAged text-lg"></i>
+                            <div>
+                                <div class="font-cinzel font-bold text-xs text-canyonSand uppercase">1871 GUNLUGU &amp; FOTOGRAF</div>
+                                <div class="font-courier text-[11px] text-dustySand/80">Motel odalarında vicdanıyla yüzleştiği tek ayna.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Complete Literary Narrative -->
+                <div class="md:col-span-7 leather-card rounded-lg p-7 sm:p-9">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 left-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 right-2.5"></span>
+
+                    <div class="font-courier text-xs text-sunOchre tracking-[0.22em] uppercase mb-2 font-bold border-b border-antiqueBrass/60 pb-2">
+                        ARSIV KAYDI #05 // HEDEFI OLMAYAN EYALETLER VE GECMISIN YUKU
+                    </div>
+
+                    <div class="space-y-4 font-serifBody text-dustySand text-base leading-relaxed text-justify mt-4">
+                        <p>
+                            Daniel'ın ölümünün ardından Maverick için başkanlık koltuğunda oturmanın hiçbir anlamı kalmadı. Kimseye uzun açıklamalar yapmadı, tören düzenlemedi; kendisine ait birkaç eşyayı toplayıp Reapers'tan sessizce ayrıldı. Onun gidişiyle birlikte kulüp de zamanla eski bütünlüğünü kaybedip parçalandı.
+                        </p>
+                        <p>
+                            Kansas'tan da ayrılıp motosikletine bindiğinde belli bir hedefi yoktu. Tamirhanelerde mekanik işlere yardım etti, barlarda barmenlik yaptı, sahneye çıkıp metalden blues'a, country'den southern rock'a kadar şarkılar çaldı. İnsanlara yardım etmekten kaçınmadı ama bir daha kimseyi kaybetmemek, hayatına aldığı insanların kendi geçmişinin bedelini ödememesi için arasına her zaman mesafe koydu.
+                        </p>
+                        <p>
+                            <strong class="text-canyonSand">2026 yılına gelindiğinde</strong> Maverick Wilder; evi, düzenli işi ve uzun vadeli planları olmayan bir yolcuydu. Nereye gittiğini kimse bilmiyordu, kendisi de bilmiyordu. Ama her yolculuğun sonunda yanında aynı şeyi taşımaya devam etti: <span class="text-burntAmber font-semibold">Geçmişini...</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- REAPERS MC FOUNDING BROTHERHOOD -->
+    <!-- ========================================================= -->
+    <section id="brotherhood" class="py-20 px-4 sm:px-6 bg-leatherDark/95 border-t-2 border-b-2 border-antiqueBrass/80 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <!-- Route 66 Milestone Banner Header -->
+            <div class="flex flex-col items-center mb-14">
+                <div class="milestone-header-box rounded-xl overflow-hidden max-w-2xl w-full text-center">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <div class="px-6 py-4 flex flex-col items-center">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1 rounded-full bg-espressoDeep border border-antiqueBrass mb-2">
+                            <span class="font-western text-xs text-sunOchre">ROUTE 66</span>
+                            <span class="text-burntAmber">•</span>
+                            <span class="font-courier text-xs text-canyonSand tracking-[0.25em] font-bold">MILE 06</span>
+                        </div>
+                        <h2 class="font-western text-2xl sm:text-4xl text-canyonSand tracking-wider uppercase drop-shadow">
+                            THE REAPERS BROTHERHOOD
+                        </h2>
+                    </div>
+                    <div class="milestone-parchment-strip px-5 py-2 font-courier text-xs sm:text-sm font-bold tracking-[0.2em] uppercase flex flex-wrap items-center justify-center gap-3">
+                        <span>2020 KURUCU KADRO</span>
+                        <span>•</span>
+                        <span>GECMISIN IZLERI</span>
+                        <span>•</span>
+                        <span>KADER ORTAKLARI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 1: Daniel Mercer -->
+                <div class="leather-card rounded-lg p-5 flex flex-col justify-between border-burntAmber">
+                    <span class="brass-rivet top-2 left-2"></span>
+                    <span class="brass-rivet top-2 right-2"></span>
+                    <div>
+                        <div class="flex justify-between items-center mb-3 pt-1">
+                            <span class="px-2 py-0.5 bg-espressoDeep border border-burntAmber text-burntAmber font-courier text-[10px] font-bold rounded">VICE PRESIDENT</span>
+                            <span class="font-courier text-[10px] text-burntAmber font-bold">DECEASED</span>
+                        </div>
+                        <div class="western-photo-frame rounded h-44 w-full mb-3 flex items-center justify-center">
+                            <!-- [URL YAPISTIR - 12]: Asagidaki src="" icine DANIEL MERCER fotograf linkini yapistir -->
+                            <img src="https://i.imgur.com/dgnqkUa.png" alt="Daniel Mercer" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden flex-col items-center justify-center p-3 text-center">
+                                <i class="fa-solid fa-skull text-xl text-burntAmber mb-1"></i>
+                                <div class="font-courier text-[10px] text-sunOchre">BURAYA_KADRO_DANIEL_URL</div>
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel font-bold text-lg text-canyonSand text-center tracking-wider">DANIEL MERCER</h3>
+                        <p class="font-serifBody text-xs text-dustySand/85 text-center mt-2 leading-relaxed">
+                            Askerlik dostu ve sağ kolu. Uyuşturucu ticareti anlaşmazlığında bizzat Maverick tarafından öldürüldü.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-saddleMid/60 text-center font-courier text-[10px] text-burntAmber font-bold">
+                        DURUM: HAYATINI KAYBETTI
+                    </div>
+                </div>
+
+                <!-- 2: Thomas Reed -->
+                <div class="leather-card rounded-lg p-5 flex flex-col justify-between">
+                    <span class="brass-rivet top-2 left-2"></span>
+                    <span class="brass-rivet top-2 right-2"></span>
+                    <div>
+                        <div class="flex justify-between items-center mb-3 pt-1">
+                            <span class="px-2 py-0.5 bg-espressoDeep border border-saddleMid text-dustySand font-courier text-[10px] font-bold rounded">SGT. AT ARMS</span>
+                            <span class="font-courier text-[10px] text-dustySand/60">EX-ARMY</span>
+                        </div>
+                        <div class="western-photo-frame rounded h-44 w-full mb-3 flex items-center justify-center">
+                            <!-- [URL YAPISTIR - 13]: Asagidaki src="" icine THOMAS REED fotograf linkini yapistir -->
+                            <img src="https://i.imgur.com/2xhXeLr.png" alt="Thomas Reed" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden flex-col items-center justify-center p-3 text-center">
+                                <i class="fa-solid fa-shield-halved text-xl text-desertGold mb-1"></i>
+                                <div class="font-courier text-[10px] text-sunOchre">BURAYA_KADRO_THOMAS_URL</div>
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel font-bold text-lg text-canyonSand text-center tracking-wider">THOMAS REED</h3>
+                        <p class="font-serifBody text-xs text-dustySand/85 text-center mt-2 leading-relaxed">
+                            Ordudan silah arkadaşı. İç disiplin ve güvenlikten sorumlu, fazla konuşmayan ama ilk harekete geçen adam.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-saddleMid/60 text-center font-courier text-[10px] text-dustySand/70">
+                        DURUM: BILINMIYOR
+                    </div>
+                </div>
+
+                <!-- 3: Caleb Brooks -->
+                <div class="leather-card rounded-lg p-5 flex flex-col justify-between">
+                    <span class="brass-rivet top-2 left-2"></span>
+                    <span class="brass-rivet top-2 right-2"></span>
+                    <div>
+                        <div class="flex justify-between items-center mb-3 pt-1">
+                            <span class="px-2 py-0.5 bg-espressoDeep border border-saddleMid text-sunOchre font-courier text-[10px] font-bold rounded">TREASURER</span>
+                            <span class="font-courier text-[10px] text-dustySand/60">FINANCE</span>
+                        </div>
+                        <div class="western-photo-frame rounded h-44 w-full mb-3 flex items-center justify-center">
+                            <!-- [URL YAPISTIR - 14]: Asagidaki src="" icine CALEB BROOKS fotograf linkini yapistir -->
+                            <img src="https://i.imgur.com/s2r6dfo.png" alt="Caleb Brooks" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden flex-col items-center justify-center p-3 text-center">
+                                <i class="fa-solid fa-coins text-xl text-desertGold mb-1"></i>
+                                <div class="font-courier text-[10px] text-sunOchre">BURAYA_KADRO_CALEB_URL</div>
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel font-bold text-lg text-canyonSand text-center tracking-wider">CALEB BROOKS</h3>
+                        <p class="font-serifBody text-xs text-dustySand/85 text-center mt-2 leading-relaxed">
+                            Kulübün parası, barı ve yasal işletmelerinin yöneticisi. Ekonomik ayakta kalmanın mimarı.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-saddleMid/60 text-center font-courier text-[10px] text-dustySand/70">
+                        DURUM: BILINMIYOR
+                    </div>
+                </div>
+
+                <!-- 4: Jesse Cole -->
+                <div class="leather-card rounded-lg p-5 flex flex-col justify-between">
+                    <span class="brass-rivet top-2 left-2"></span>
+                    <span class="brass-rivet top-2 right-2"></span>
+                    <div>
+                        <div class="flex justify-between items-center mb-3 pt-1">
+                            <span class="px-2 py-0.5 bg-espressoDeep border border-saddleMid text-dustySand font-courier text-[10px] font-bold rounded">ROAD CAPTAIN</span>
+                            <span class="font-courier text-[10px] text-sunOchre">MUSICIAN</span>
+                        </div>
+                        <div class="western-photo-frame rounded h-44 w-full mb-3 flex items-center justify-center">
+                            <!-- [URL YAPISTIR - 15]: Asagidaki src="" icine JESSE COLE fotograf linkini yapistir -->
+                            <img src="https://i.imgur.com/qARPxv6.png" alt="Jesse Cole" class="western-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden flex-col items-center justify-center p-3 text-center">
+                                <i class="fa-solid fa-guitar text-xl text-desertGold mb-1"></i>
+                                <div class="font-courier text-[10px] text-sunOchre">BURAYA_KADRO_JESSE_URL</div>
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel font-bold text-lg text-canyonSand text-center tracking-wider">JESSE COLE</h3>
+                        <p class="font-serifBody text-xs text-dustySand/85 text-center mt-2 leading-relaxed">
+                            Sürüş rotalarının planlayıcısı, gitarist ve Reapers Bar stüdyosunun arkasındaki müzisyen ruh.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-saddleMid/60 text-center font-courier text-[10px] text-dustySand/70">
+                        DURUM: BILINMIYOR
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- INTERACTIVE VINTAGE TWEED TUBE AMP & V-TWIN DASHBOARD -->
+    <!-- ========================================================= -->
+    <section id="jukebox-section" class="py-20 px-4 sm:px-6 relative z-10">
+        <div class="max-w-5xl mx-auto">
+            <!-- Route 66 Milestone Banner Header -->
+            <div class="flex flex-col items-center mb-12">
+                <div class="milestone-header-box rounded-xl overflow-hidden max-w-2xl w-full text-center">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <div class="px-6 py-4 flex flex-col items-center">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1 rounded-full bg-espressoDeep border border-burntAmber/90 mb-2">
+                            <span class="font-western text-xs text-burntAmber">ROUTE 66</span>
+                            <span class="text-desertGold">•</span>
+                            <span class="font-courier text-xs text-canyonSand tracking-[0.25em] font-bold">MILE 07</span>
+                        </div>
+                        <h2 class="font-western text-2xl sm:text-4xl text-canyonSand tracking-wider uppercase drop-shadow">
+                            REAPERS TWEED AMP &amp; V-TWIN
+                        </h2>
+                    </div>
+                    <div class="milestone-parchment-strip px-5 py-2 font-courier text-xs sm:text-sm font-bold tracking-[0.2em] uppercase flex flex-wrap items-center justify-center gap-3">
+                        <span>V-TWIN CRUISER</span>
+                        <span>•</span>
+                        <span>SOUTHERN BLUES</span>
+                        <span>•</span>
+                        <span>DESERT METAL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tweed-amp-body rounded-2xl overflow-hidden">
+                <!-- Brass & Leather Amp Control Faceplate -->
+                <div class="bg-gradient-to-r from-[#140c08] via-[#2b1a10] to-[#140c08] px-6 py-4 border-b-4 border-[#0d0805] flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div id="ampPilotJewel" class="w-4 h-4 rounded-full bg-[#2b1208] border-2 border-antiqueBrass transition-all"></div>
+                        <span class="font-western text-lg sm:text-xl text-canyonSand tracking-wider">REAPERS BAR • TWEED TUBE AMP &amp; DASH</span>
+                    </div>
+                    <div class="font-courier text-xs text-sunOchre uppercase tracking-widest font-bold">
+                        V-TWIN • SOUTHERN BLUES • DESERT METAL • DUST WIND
+                    </div>
+                </div>
+
+                <!-- Tweed Grill & Dashboard Gauges -->
+                <div class="tweed-grill-cloth p-6 sm:p-8">
+                    <div class="bg-espressoDeep/95 border-2 border-saddleMid rounded-xl p-6 shadow-2xl">
+                        
+                        <!-- Top Row: Status + RPM Gauge + Audio Visualizer -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pb-6 border-b border-saddleMid/70">
+                            <div class="lg:col-span-5">
+                                <div class="font-courier text-xs text-sunOchre uppercase tracking-wider">AKTIF KANAL / SES MOTORU</div>
+                                <div id="nowPlayingTitle" class="font-cinzel font-bold text-2xl sm:text-3xl text-canyonSand tracking-wide mt-1">
+                                    BEKLEMEDE (BIR KANAL SECIN)
+                                </div>
+                                <button onclick="stopAllAudio()" class="mt-3 px-4 py-1.5 bg-leatherWarm hover:bg-burntAmber text-canyonSand font-courier text-xs border border-antiqueBrass rounded transition cursor-pointer">
+                                    <i class="fa-solid fa-power-off mr-1.5 text-sunOchre"></i> TUM SESLERI DURDUR
+                                </button>
+                            </div>
+
+                            <!-- Analog Motorcycle RPM Gauge -->
+                            <div class="lg:col-span-3 flex flex-col items-center justify-center">
+                                <div class="relative w-32 h-32 rounded-full bg-[#0d0805] border-4 border-antiqueBrass shadow-[inset_0_0_20px_rgba(0,0,0,0.95)] flex items-center justify-center">
+                                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                                        <circle cx="60" cy="60" r="50" stroke="#472d1d" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
+                                        <text x="60" y="28" fill="#a88454" font-family="Courier Prime, monospace" font-size="9" text-anchor="middle">RPM x1000</text>
+                                        <text x="26" y="86" fill="#8f6b3e" font-family="Courier Prime, monospace" font-size="9">1</text>
+                                        <text x="26" y="45" fill="#8f6b3e" font-family="Courier Prime, monospace" font-size="9">3</text>
+                                        <text x="60" y="39" fill="#dfd2bc" font-family="Courier Prime, monospace" font-size="9">5</text>
+                                        <text x="92" y="45" fill="#a88454" font-family="Courier Prime, monospace" font-size="9">7</text>
+                                        <text x="92" y="86" fill="#8c3b1e" font-family="Courier Prime, monospace" font-size="9">9</text>
+                                    </svg>
+                                    <div id="rpmNeedle" class="absolute bottom-1/2 left-1/2 w-1 h-11 bg-burntAmber origin-bottom rounded-full transition-transform duration-200" style="transform: translateX(-50%) rotate(-120deg);"></div>
+                                    <div class="absolute w-4 h-4 rounded-full bg-antiqueBrass border-2 border-espressoDeep"></div>
+                                </div>
+                                <span id="rpmReadoutText" class="font-courier text-[11px] text-sunOchre mt-1.5 font-bold">0000 RPM</span>
+                            </div>
+
+                            <!-- Aged Bronze Visualizer Bars -->
+                            <div class="lg:col-span-4 bg-[#0d0805] border border-saddleMid rounded-lg p-4 h-28 flex items-end justify-between gap-1.5">
+                                <div class="viz-bar w-full bg-gradient-to-t from-burntAmber via-antiqueBrass to-sunOchre rounded-t transition-all duration-75" style="height: 15%;"></div>
+                                <div class="viz-bar w-full bg-gradient-to-t from-burntAmber via-antiqueBrass to-sunOchre rounded-t transition-all duration-75" style="height: 22%;"></div>
+                                <div class="viz-bar w-full bg-gradient-to-t from-burntAmber via-antiqueBrass to-sunOchre rounded-t transition-all duration-75" style="height: 18%;"></div>
+                                <div class="viz-bar w-full bg-gradient-to-t from-burntAmber via-antiqueBrass to-sunOchre rounded-t transition-all duration-75" style="height: 30%;"></div>
+                                <div class="viz-bar w-full bg-gradient-to-t from-burntAmber via-antiqueBrass to-sunOchre rounded-t transition-all duration-75" style="height: 14%;"></div>
+                                <div class="viz-bar w-full bg-gradient-to-t from-burntAmber via-antiqueBrass to-sunOchre rounded-t transition-all duration-75" style="height: 25%;"></div>
+                                <div class="viz-bar w-full bg-gradient-to-t from-burntAmber via-antiqueBrass to-sunOchre rounded-t transition-all duration-75" style="height: 35%;"></div>
+                                <div class="viz-bar w-full bg-gradient-to-t from-burntAmber via-antiqueBrass to-sunOchre rounded-t transition-all duration-75" style="height: 20%;"></div>
+                                <div class="viz-bar w-full bg-gradient-to-t from-burntAmber via-antiqueBrass to-sunOchre rounded-t transition-all duration-75" style="height: 28%;"></div>
+                                <div class="viz-bar w-full bg-gradient-to-t from-burntAmber via-antiqueBrass to-sunOchre rounded-t transition-all duration-75" style="height: 16%;"></div>
+                                <div class="viz-bar w-full bg-gradient-to-t from-burntAmber via-antiqueBrass to-sunOchre rounded-t transition-all duration-75" style="height: 32%;"></div>
+                                <div class="viz-bar w-full bg-gradient-to-t from-burntAmber via-antiqueBrass to-sunOchre rounded-t transition-all duration-75" style="height: 19%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- 4 Sound Synthesizer Channels -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                            <button onclick="triggerVTwinAction()" class="p-4 bg-leatherDark hover:bg-leatherWarm border-2 border-antiqueBrass rounded-lg text-left transition cursor-pointer group shadow-md">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-courier text-[11px] text-burntAmber font-bold">ENGINE // V-TWIN</span>
+                                    <i class="fa-solid fa-motorcycle text-sm text-sunOchre group-hover:scale-110 transition"></i>
+                                </div>
+                                <div class="font-cinzel font-bold text-base text-canyonSand">V-TWIN IDLE / REV</div>
+                                <div class="font-courier text-[11px] text-dustySand/75 mt-1">Motoru çalıştır veya gaz ver</div>
+                            </button>
+
+                            <button onclick="playAmpChannel('blues')" class="p-4 bg-leatherDark hover:bg-leatherWarm border border-saddleMid hover:border-sunOchre rounded-lg text-left transition cursor-pointer group shadow-md">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-courier text-[11px] text-sunOchre font-bold">AMP 01 // SLIDE</span>
+                                    <i class="fa-solid fa-guitar text-sm text-dustySand group-hover:text-sunOchre transition"></i>
+                                </div>
+                                <div class="font-cinzel font-bold text-base text-canyonSand">SOUTHERN BLUES</div>
+                                <div class="font-courier text-[11px] text-dustySand/75 mt-1">Tozlu Kansas slide-blues</div>
+                            </button>
+
+                            <button onclick="playAmpChannel('metal')" class="p-4 bg-leatherDark hover:bg-leatherWarm border border-saddleMid hover:border-burntAmber rounded-lg text-left transition cursor-pointer group shadow-md">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-courier text-[11px] text-burntAmber font-bold">AMP 02 // OVERDRIVE</span>
+                                    <i class="fa-solid fa-bolt text-sm text-dustySand group-hover:text-sunOchre transition"></i>
+                                </div>
+                                <div class="font-cinzel font-bold text-base text-canyonSand">DESERT METAL</div>
+                                <div class="font-courier text-[11px] text-dustySand/75 mt-1">Ağır distortion power-chord</div>
+                            </button>
+
+                            <button onclick="playAmpChannel('wind')" class="p-4 bg-leatherDark hover:bg-leatherWarm border border-saddleMid hover:border-dustySand rounded-lg text-left transition cursor-pointer group shadow-md">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-courier text-[11px] text-dustySand font-bold">AMBIENT // KANSAS</span>
+                                    <i class="fa-solid fa-wind text-sm text-dustySand group-hover:text-canyonSand transition"></i>
+                                </div>
+                                <div class="font-cinzel font-bold text-base text-canyonSand">DUST WIND</div>
+                                <div class="font-courier text-[11px] text-dustySand/75 mt-1">Çöl ve bozkır rüzgârı</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================================= -->
+    <footer class="bg-[#0d0805] border-t-4 border-antiqueBrass py-12 px-4 text-center relative z-10">
+        <div class="max-w-4xl mx-auto flex flex-col items-center">
+            <div class="font-western text-3xl sm:text-4xl text-sunOchre tracking-[0.12em] mb-2">
+                MAVERICK WILDER
+            </div>
+            <div class="font-courier text-xs sm:text-sm text-dustySand tracking-[0.22em] uppercase mb-6">
+                EST. 1871 - 1994 • CARRYING THE PAST ON AN OPEN ROAD
+            </div>
+            <a href="#mile-0" class="px-6 py-2.5 bg-leatherDark hover:bg-burntAmber text-canyonSand font-courier text-xs font-bold tracking-widest border border-antiqueBrass rounded transition">
+                <i class="fa-solid fa-arrow-up mr-2"></i> MILE 0'A DON
+            </a>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- SCRIPTS: DESERT DUST, SCROLL REVEAL & WEB AUDIO SYNTH -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. DARK EMBER & DUST MOTES CANVAS
+        const canvas = document.getElementById('desertDustCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let dustParticles = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class SandMote {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = initial ? Math.random() * width : -15;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2.2 + 0.5;
+                this.speedX = Math.random() * 1.3 + 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+                this.alpha = Math.random() * 0.45 + 0.12;
+                const palette = ['#8f6b3e', '#6e502c', '#a88454', '#8c3b1e'];
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY + Math.sin(this.x * 0.012) * 0.25;
+                if (this.x > width + 15 || this.y < -15 || this.y > height + 15) {
+                    this.reset(false);
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 4;
+                ctx.shadowColor = '#6e502c';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 80; i++) {
+            dustParticles.push(new SandMote());
+        }
+
+        function animateDust() {
+            ctx.clearRect(0, 0, width, height);
+            dustParticles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateDust);
+        }
+        animateDust();
+
+        // 2. SCROLL REVEAL & ROUTE 66 MILE ODOMETER
+        const revealNodes = document.querySelectorAll('.reveal-node');
+        const mileCounter = document.getElementById('mileCounter');
+        const scrollProgressBar = document.getElementById('scrollProgressBar');
+
+        function handleScroll() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+            scrollProgressBar.style.width = progress + '%';
+            const currentMile = Math.round((progress / 100) * 66);
+            mileCounter.textContent = String(currentMile).padStart(3, '0');
+
+            revealNodes.forEach(node => {
+                const rect = node.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.86) {
+                    node.classList.add('is-visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+
+        // 3. WEB AUDIO API: V-TWIN ENGINE, SOUTHERN BLUES, DESERT METAL & DUST WIND
+        let audioCtx = null;
+        let engineInterval = null;
+        let riffInterval = null;
+        let windNode = null;
+        let windGain = null;
+        let vizInterval = null;
+        let isEngineOn = false;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function setGuitarStringsActive(active) {
+            document.querySelectorAll('.guitar-string').forEach(el => {
+                if (active) el.classList.add('vibrating-string');
+                else el.classList.remove('vibrating-string');
+            });
+        }
+
+        function setAmpJewel(active) {
+            const jewel = document.getElementById('ampPilotJewel');
+            if (active) {
+                jewel.classList.remove('bg-[#2b1208]');
+                jewel.classList.add('bg-burntAmber', 'shadow-[0_0_14px_#8c3b1e]');
+            } else {
+                jewel.classList.add('bg-[#2b1208]');
+                jewel.classList.remove('bg-burntAmber', 'shadow-[0_0_14px_#8c3b1e]');
+            }
+        }
+
+        function updateRPMGauge(rpm) {
+            const needle = document.getElementById('rpmNeedle');
+            const readout = document.getElementById('rpmReadoutText');
+            const clamped = Math.min(9000, Math.max(0, rpm));
+            const deg = -120 + (clamped / 9000) * 240;
+            needle.style.transform = `translateX(-50%) rotate(${deg}deg)`;
+            readout.textContent = `${String(Math.round(clamped)).padStart(4, '0')} RPM`;
+        }
+
+        function startVisualizer(intensity = 0.6) {
+            if (vizInterval) clearInterval(vizInterval);
+            const bars = document.querySelectorAll('.viz-bar');
+            vizInterval = setInterval(() => {
+                bars.forEach(bar => {
+                    const h = Math.floor(12 + Math.random() * 85 * intensity);
+                    bar.style.height = `${h}%`;
+                });
+            }, 95);
+        }
+
+        function stopVisualizer() {
+            if (vizInterval) {
+                clearInterval(vizInterval);
+                vizInterval = null;
+            }
+            document.querySelectorAll('.viz-bar').forEach(bar => {
+                bar.style.height = '15%';
+            });
+        }
+
+        function playVTwinBeat(revBoost = 0) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const baseFreq = 42 + revBoost * 35;
+
+            [0, 0.14].forEach((offset, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
+
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(idx === 0 ? baseFreq : baseFreq * 0.88, now + offset);
+                osc.frequency.exponentialRampToValueAtTime(24 + revBoost * 15, now + offset + 0.11);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(155 + revBoost * 180, now + offset);
+
+                gain.gain.setValueAtTime(0.18 + revBoost * 0.08, now + offset);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.12);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now + offset);
+                osc.stop(now + offset + 0.13);
+            });
+        }
+
+        function revThrottleOnce() {
+            ensureAudio();
+            updateRPMGauge(6400);
+            playVTwinBeat(1.2);
+            setTimeout(() => playVTwinBeat(0.9), 150);
+            setTimeout(() => {
+                updateRPMGauge(isEngineOn ? 1150 : 0);
+            }, 650);
+        }
+
+        function toggleEngineAudio() {
+            ensureAudio();
+            const navBtn = document.getElementById('navEngineBtn');
+            const navText = document.getElementById('navEngineText');
+
+            if (isEngineOn) {
+                clearInterval(engineInterval);
+                engineInterval = null;
+                isEngineOn = false;
+                navBtn.classList.remove('engine-live');
+                navText.textContent = 'REV ENGINE';
+                updateRPMGauge(0);
+                if (!riffInterval && !windNode) {
+                    setAmpJewel(false);
+                    setGuitarStringsActive(false);
+                    stopVisualizer();
+                }
+            } else {
+                isEngineOn = true;
+                navBtn.classList.add('engine-live');
+                navText.textContent = 'V-TWIN ON';
+                document.getElementById('nowPlayingTitle').textContent = 'V-TWIN CRUISER • IDLE (1150 RPM)';
+                setAmpJewel(true);
+                setGuitarStringsActive(true);
+                startVisualizer(0.55);
+                revThrottleOnce();
+                engineInterval = setInterval(() => {
+                    updateRPMGauge(1100 + Math.random() * 140);
+                    playVTwinBeat(0);
+                }, 350);
+            }
+        }
+
+        function triggerVTwinAction() {
+            if (!isEngineOn) {
+                toggleEngineAudio();
+            } else {
+                document.getElementById('nowPlayingTitle').textContent = 'V-TWIN CRUISER • THROTTLE REV!';
+                revThrottleOnce();
+            }
+        }
+
+        function revEngineAndEnter() {
+            if (!isEngineOn) {
+                toggleEngineAudio();
+            } else {
+                revThrottleOnce();
+            }
+            document.getElementById('mile-01').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function playGuitarTone(freq, dur = 0.35, overdrive = false) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            osc1.type = overdrive ? 'sawtooth' : 'triangle';
+            osc2.type = 'sawtooth';
+            osc1.frequency.setValueAtTime(freq, now);
+            osc2.frequency.setValueAtTime(freq * 0.5, now);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(overdrive ? 1500 : 880, now);
+            filter.frequency.exponentialRampToValueAtTime(240, now + dur);
+
+            gain.gain.setValueAtTime(overdrive ? 0.14 : 0.17, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+            osc1.connect(filter);
+            osc2.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + dur);
+            osc2.stop(now + dur);
+        }
+
+        function startDustWind() {
+            ensureAudio();
+            stopDustWind();
+            const bufferSize = audioCtx.sampleRate * 2;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+
+            windNode = audioCtx.createBufferSource();
+            windNode.buffer = buffer;
+            windNode.loop = true;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(340, audioCtx.currentTime);
+            filter.Q.setValueAtTime(3.2, audioCtx.currentTime);
+
+            windGain = audioCtx.createGain();
+            windGain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+
+            windNode.connect(filter);
+            filter.connect(windGain);
+            windGain.connect(audioCtx.destination);
+            windNode.start();
+        }
+
+        function stopDustWind() {
+            if (windNode) {
+                try { windNode.stop(); } catch (e) {}
+                windNode.disconnect();
+                windNode = null;
+            }
+        }
+
+        function playAmpChannel(channel) {
+            ensureAudio();
+            if (riffInterval) {
+                clearInterval(riffInterval);
+                riffInterval = null;
+            }
+            stopDustWind();
+
+            const titleEl = document.getElementById('nowPlayingTitle');
+            setAmpJewel(true);
+            setGuitarStringsActive(true);
+
+            if (channel === 'wind') {
+                titleEl.textContent = 'AMBIENT: KANSAS DUST WIND';
+                startDustWind();
+                startVisualizer(0.45);
+                return;
+            }
+
+            let notes = [];
+            let tempo = 320;
+            let overdrive = false;
+
+            if (channel === 'blues') {
+                titleEl.textContent = 'AMP 01: KANSAS SOUTHERN BLUES';
+                notes = [110, 130.81, 146.83, 164.81, 146.83, 130.81, 98.00, 110];
+                tempo = 340;
+                overdrive = false;
+                startVisualizer(0.75);
+            } else if (channel === 'metal') {
+                titleEl.textContent = 'AMP 02: DESERT METAL OVERDRIVE';
+                notes = [82.41, 82.41, 98.00, 82.41, 110.00, 103.83, 82.41, 73.42];
+                tempo = 225;
+                overdrive = true;
+                startVisualizer(1.0);
+            }
+
+            let step = 0;
+            playGuitarTone(notes[0], tempo / 1000, overdrive);
+            riffInterval = setInterval(() => {
+                step = (step + 1) % notes.length;
+                playGuitarTone(notes[step], (tempo / 1000) * 0.94, overdrive);
+            }, tempo);
+        }
+
+        function stopAllAudio() {
+            if (riffInterval) {
+                clearInterval(riffInterval);
+                riffInterval = null;
+            }
+            if (engineInterval) {
+                clearInterval(engineInterval);
+                engineInterval = null;
+                isEngineOn = false;
+                const navBtn = document.getElementById('navEngineBtn');
+                navBtn.classList.remove('engine-live');
+                document.getElementById('navEngineText').textContent = 'REV ENGINE';
+                updateRPMGauge(0);
+            }
+            stopDustWind();
+            setAmpJewel(false);
+            setGuitarStringsActive(false);
+            stopVisualizer();
+            document.getElementById('nowPlayingTitle').textContent = 'TUM KANALLAR DURDURULDU';
+        }
+    </script>
+</body>
+</html>
